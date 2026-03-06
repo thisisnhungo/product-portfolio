@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhu Ngo - Product Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --text: #1a1a1a;
+            --text-secondary: #525252;
+            --blue: #2563eb;
+            --blue-dark: #1e40af;
+            --blue-light: #dbeafe;
+            --blue-lighter: #eff6ff;
+            --accent: #0ea5e9;
+            --accent-light: #e0f2fe;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85em;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px 100px;
+        }
+
+        header {
+            margin-bottom: 80px;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--blue-lighter) 0%, var(--accent-light) 100%);
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .contact {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 20px;
+            transition: all 0.2s;
+            border: 2px solid var(--blue);
+        }
+
+        .contact a:hover {
+            background: var(--blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .case-study {
+            margin-bottom: 100px;
+            border: 3px solid var(--text);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .case-header {
+            background: var(--blue);
+            padding: 40px;
+            border-bottom: 3px solid var(--text);
+        }
+
+        .case-number {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .case-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meta-label {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .meta-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-value a {
+            color: var(--blue);
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .meta-value a:hover {
+            color: var(--accent);
+        }
+
+        .case-body {
+            padding: 40px;
+            background: white;
+        }
+
+        .impact-banner {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 3px solid var(--text);
+        }
+
+        .impact-banner h3 {
+            font-size: 1.5em;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .metric {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 8px;
+            border: 2px solid var(--text);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--blue);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--blue);
+            display: inline-block;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        .learnings {
+            background: var(--blue-lighter);
+            border: 3px solid var(--blue);
+            padding: 24px;
+            border-radius: 8px;
+            margin: 32px 0;
+        }
+
+        .learnings h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--blue-dark);
+        }
+
+        .learnings p {
+            color: var(--text);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 2px solid var(--border);
+        }
+
+        .tag {
+            background: var(--blue-lighter);
+            border: 2px solid var(--blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: var(--blue-dark);
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px;
+            background: var(--text);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px 60px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            header, .case-header, .case-body, .impact-banner {
+                padding: 24px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nhu Ngo</h1>
+            <p class="subtitle">Product Manager | Media & Martech</p>
+            <div class="contact mono">
+                <a href="mailto:thisinhungo@gmail.com">thisinhungo@gmail.com</a>
+                <a href="https://www.linkedin.com/in/thisisnhungo" target="_blank">LinkedIn</a>
+                <a href="tel:+447840352522">+44 7840 352522</a>
+            </div>
+        </header>
+
+        <!-- Case Study 1: AI Chatbot -->
+        <article class="case-study">
+            <div class="case-header">
+                <p class="case-number mono">CASE STUDY 01</p>
+                <h2>AI-Powered Knowledge Assistant for Client Servicing</h2>
+                
+                <div class="case-meta mono">
+                    <div class="meta-item">
+                        <span class="meta-label">Role</span>
+                        <span class="meta-value">Product Owner</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Timeline</span>
+                        <span class="meta-value">3 months (2026)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Platform</span>
+                        <span class="meta-value">Microsoft Copilot Studio</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Team</span>
+                        <span class="meta-value">Cross-functional</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-body">
+                <!-- RESULTS FIRST -->
+                <div class="impact-banner">
+                    <h3>Impact & Results</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">80%</div>
+                            <div class="metric-label">User adoption (month 1)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">~2hrs</div>
+                            <div class="metric-label">Time saved per user/week</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">Answer accuracy</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">45%</div>
+                            <div class="metric-label">Reduction in repeat queries</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Problem & Opportunity</h3>
+                    <p>Client servicing teams at Publicis were spending 5+ hours per week searching for product information across fragmented systems (email, SharePoint, internal databases). This led to:</p>
+                    <ul>
+                        <li>Inconsistent responses to client queries</li>
+                        <li>Delayed turnaround times on product questions</li>
+                        <li>Repeated questions to product owners</li>
+                        <li>Knowledge silos across AV and Planning teams</li>
+                    </ul>
+                    <p><strong>Hypothesis:</strong> An AI-powered conversational interface could centralise product knowledge and reduce information retrieval time by enabling self-service support.</p>
+                </div>
+
+                <div class="section">
+                    <h3>Discovery & User Research</h3>
+                    <p>Applied Jobs-to-be-Done framework to understand user needs:</p>
+                    <ul>
+                        <li>Conducted interviews with 12 client servicing team members across AV and Planning</li>
+                        <li>Mapped existing workflows to identify pain points and inefficiencies</li>
+                        <li>Shadowed users during typical information-seeking tasks</li>
+                        <li>Analysed common query types from email threads and internal communications</li>
+                    </ul>
+                    <p><strong>Key insight:</strong> 80% of queries fell into 5 categories - product features, booking processes, CPM rates, contact information, and use case examples.</p>
+                </div>
+
+                <div class="section">
+                    <h3>Product Strategy & MVP Definition</h3>
+                    <p><strong>Product Vision:</strong> Enable client servicing teams to get instant, accurate answers to product questions, reducing manual work and improving response consistency.</p>
+                    <p><strong>Success Metrics (OKRs):</strong></p>
+                    <ul>
+                        <li>Adoption: 80% of target users actively using chatbot within first month</li>
+                        <li>Efficiency: Reduce average information retrieval time from 15 mins to under 2 mins</li>
+                        <li>Quality: Achieve 85%+ answer accuracy rate based on user feedback</li>
+                        <li>Impact: Decrease repeat questions to product owners by 50%</li>
+                    </ul>
+                    <p><strong>MVP Scope:</strong> Focused on 5 high-frequency query types, conversational UI, integration with existing knowledge base, and feedback loop for continuous improvement.</p>
+                </div>
+
+                <div class="section">
+                    <h3>Execution & Product Development</h3>
+                    <p>Led end-to-end product delivery using Lean principles:</p>
+                    <ul>
+                        <li><strong>Requirements Definition:</strong> Wrote PRD outlining user personas, use cases, acceptance criteria, and technical constraints</li>
+                        <li><strong>User Stories:</strong> Created backlog of user stories prioritised by RICE framework (Reach, Impact, Confidence, Effort)</li>
+                        <li><strong>Design & Build:</strong> Designed chatbot logic and conversational flows; coordinated with technical team on Copilot Studio implementation</li>
+                        <li><strong>UAT & Iteration:</strong> Ran pilot with 10 early adopters, gathered feedback, iterated on intents and responses</li>
+                        <li><strong>Go-to-Market:</strong> Created user documentation, delivered training sessions, established feedback channels</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Outcome & Next Steps</h3>
+                    <p>Product successfully achieved MVP goals, validating the hypothesis that AI-powered self-service could significantly reduce manual information retrieval effort. Project paused after initial pilot phase due to resource constraints and technology access limitations.</p>
+                    <p><strong>Planned v2.0 features (if resumed):</strong> Integration with live product updates, expanded query types, analytics dashboard for usage tracking, and multi-language support for global teams.</p>
+                </div>
+
+                <div class="learnings">
+                    <h4>Key Product Learnings</h4>
+                    <p>Technical feasibility alone doesn't guarantee product success. Enterprise AI adoption requires: (1) dedicated technical resources for maintenance and iteration, (2) appropriate system access and permissions, (3) executive sponsorship and organisational commitment, (4) clear value demonstration to secure ongoing investment. This experience reinforced the importance of validating implementation requirements and stakeholder buy-in during discovery, not just after building the MVP.</p>
+                </div>
+
+                <div class="tags mono">
+                    <span class="tag">Generative AI</span>
+                    <span class="tag">0-1 Product Launch</span>
+                    <span class="tag">User Research</span>
+                    <span class="tag">PRD Writing</span>
+                    <span class="tag">OKRs</span>
+                    <span class="tag">Lean Product Development</span>
+                    <span class="tag">Stakeholder Management</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Case Study 2: Theatre Recommendation System -->
+        <article class="case-study">
+            <div class="case-header">
+                <p class="case-number mono">CASE STUDY 02</p>
+                <h2>AI-Powered Theatre Recommendation System</h2>
+                
+                <div class="case-meta mono">
+                    <div class="meta-item">
+                        <span class="meta-label">Role</span>
+                        <span class="meta-value">Solo Product Builder</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Timeline</span>
+                        <span class="meta-value">2 weeks (2026)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Platform</span>
+                        <span class="meta-value">Web (Claude API)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Live Demo</span>
+                        <span class="meta-value"><a href="https://thisisnhungo.github.io/a-whole-nhus-world/" target="_blank">View Project →</a></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-body">
+                <!-- RESULTS FIRST -->
+                <div class="impact-banner">
+                    <h3>Impact & Validation</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">8</div>
+                            <div class="metric-label">Users tested with positive feedback</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3-5</div>
+                            <div class="metric-label">Recommendations per query</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2 wks</div>
+                            <div class="metric-label">MVP delivery timeline</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Problem & User Need</h3>
+                    <p>Theatre-goers face decision paralysis when choosing shows to attend. Traditional review aggregators provide numerical ratings but lack personalised context. Users need:</p>
+                    <ul>
+                        <li>Recommendations that match their specific tastes and preferences</li>
+                        <li>Explanations of <em>why</em> a show would appeal to them</li>
+                        <li>Discovery of shows they wouldn't find through conventional browsing</li>
+                        <li>Quick, conversational way to explore options without reading dozens of reviews</li>
+                    </ul>
+                    <p><strong>Jobs-to-be-Done:</strong> "Help me discover theatre shows I'll enjoy, without spending hours researching reviews and show descriptions."</p>
+                </div>
+
+                <div class="section">
+                    <h3>Product Vision & Value Proposition</h3>
+                    <p><strong>Vision:</strong> Create an AI-powered recommendation engine that provides personalised theatre suggestions based on user preferences, with clear explanations of why each show matches their taste.</p>
+                    <p><strong>Unique Value:</strong></p>
+                    <ul>
+                        <li>Personalised recommendations (not generic top-rated lists)</li>
+                        <li>Conversational interface (natural language input)</li>
+                        <li>Explainable AI (users understand the "why" behind suggestions)</li>
+                        <li>Discovery-focused (surfaces shows users might not find otherwise)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>MVP Scope & Product Decisions</h3>
+                    <p>Applied Lean principles to define minimum viable product:</p>
+                    <ul>
+                        <li><strong>Core feature:</strong> User inputs preferences (genre, themes, mood), AI returns 3-5 tailored recommendations with explanations</li>
+                        <li><strong>Data source:</strong> Leveraged Claude's training data on theatre reviews (no real-time data integration in v1)</li>
+                        <li><strong>Interface:</strong> Simple web form (prioritised functionality over visual design)</li>
+                        <li><strong>Scope cuts:</strong> No user accounts, no saved preferences, no real-time availability checking (features deferred to v2.0)</li>
+                    </ul>
+                    <p><strong>Product hypothesis:</strong> Users will find value in personalised, AI-generated recommendations even without real-time data, validating demand for this product category.</p>
+                </div>
+
+                <div class="section">
+                    <h3>Development & Iteration</h3>
+                    <p>Built and iterated as solo product owner + developer:</p>
+                    <ul>
+                        <li>Designed conversational prompt structure to elicit quality recommendations</li>
+                        <li>Implemented Claude API integration with structured output formatting</li>
+                        <li>Tested with 8 users (friends, family) to validate recommendation quality</li>
+                        <li>Iterated on prompt engineering based on user feedback (improved relevance and explanation clarity)</li>
+                        <li>Added feature: ability to refine recommendations based on user feedback</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Product Learnings & Validation</h3>
+                    <p><strong>What worked:</strong></p>
+                    <ul>
+                        <li>Users appreciated personalised explanations over generic ratings</li>
+                        <li>Conversational interface lowered friction compared to form-heavy UIs</li>
+                        <li>AI-powered approach surfaced less-known shows users hadn't considered</li>
+                    </ul>
+                    <p><strong>What didn't work:</strong></p>
+                    <ul>
+                        <li>Lack of real-time show availability reduced practical utility</li>
+                        <li>No persistence meant users couldn't revisit past recommendations</li>
+                        <li>Limited to Claude's training data (some recent shows not covered)</li>
+                    </ul>
+                </div>
+
+                <div class="learnings">
+                    <h4>Key Product Insights</h4>
+                    <p>This project validated that AI-powered personalisation can deliver genuine user value even in an MVP form. Key learnings: (1) Explainability matters - users want to understand <em>why</em> something is recommended, not just <em>what</em>. (2) MVP doesn't mean compromising on core value - the recommendation quality was essential, while features like user accounts could wait. (3) Solo projects require ruthless prioritisation - time-boxed development forced clear product-market fit validation over feature accumulation.</p>
+                </div>
+
+                <div class="tags mono">
+                    <span class="tag">AI/ML Product</span>
+                    <span class="tag">Personalisation</span>
+                    <span class="tag">MVP Development</span>
+                    <span class="tag">Lean Methodology</span>
+                    <span class="tag">User Testing</span>
+                    <span class="tag">Product Validation</span>
+                </div>
+            </div>
+        </article>
+
+        <footer class="mono">
+            <p>Portfolio built with HTML & CSS — Hosted on GitHub Pages</p>
+            <p style="margin-top: 8px;">Last updated: March 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
